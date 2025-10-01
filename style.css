@@ -1,0 +1,556 @@
+html,
+
+body {
+
+    margin: 0;
+
+    padding: 0;
+
+    height: 100%;
+
+    width: 100%;
+
+}
+
+
+
+#map {
+
+    position: absolute;
+
+    top: 0;
+
+    bottom: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+}
+
+
+
+
+
+/* Floating Controls */
+
+
+
+#layerControl {
+
+    position: absolute;
+
+    right: 10px;
+
+    z-index: 5;
+
+}
+
+
+
+#dataLayerControl {
+
+    position: absolute;
+
+    left: 10px;
+
+    z-index: 5;
+
+}
+
+
+
+#layerControl {
+
+    top: 120px;
+
+}
+
+
+
+#dataLayerControl {
+
+    top: 20px;
+
+}
+
+
+
+
+
+/* Buttons */
+
+
+
+#layerBtn,
+
+#dataLayerBtn,
+
+#PropertySearchButton,
+
+#HeatmapButton {
+    display: block;
+    position: relative;
+    background: white;
+
+    border: none;
+
+    font-size: 20px;
+
+    padding: 10px 12px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+
+    transition: all 0.2s ease;
+
+}
+
+
+
+#layerBtn:hover,
+
+#dataLayerBtn:hover,
+
+#PropertySearchButton:hover,
+
+#HeatmapButton:hover,
+#close_heatmap_btn:hover {
+
+    background: #f0f0f0;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+
+}
+
+
+
+
+
+/* Menus */
+
+
+
+#layerMenu,
+
+#dataLayerMenu,
+
+#searchContainer,
+
+#heatmap {
+
+    margin-top: 8px;
+
+    background: white;
+
+    padding: 8px 12px;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+
+}
+
+
+
+#layerMenu select {
+
+    width: 160px;
+
+    padding: 6px;
+
+    border-radius: 6px;
+
+    border: 1px solid #ccc;
+
+    cursor: pointer;
+
+    font-size: 14px;
+    z-index: 999;
+
+}
+
+
+
+.hidden {
+
+    display: none;
+
+}
+
+
+
+
+
+/* Popups */
+
+
+
+.mapboxgl-popup-content {
+
+    border-radius: 10px;
+
+    border: 3px solid #2c3e50;
+
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+
+    padding: 0;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    max-height: 250px;
+
+    overflow-y: auto;
+
+}
+
+
+
+.property-popup .popup-header {
+
+    background: #3498db;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    padding: 8px 10px;
+
+    position: relative;
+
+    border-bottom: 2px solid #2980b9;
+
+}
+
+
+
+.property-popup .popup-close {
+
+    position: absolute;
+
+    right: 10px;
+
+    top: 5px;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: white;
+
+}
+
+
+
+.property-popup .popup-close:hover {
+
+    color: #ffcccc;
+
+}
+
+
+
+.property-popup .popup-body {
+
+    padding: 10px;
+
+    background: #fdfdfd;
+
+}
+
+
+
+.property-popup table {
+
+    width: 100%;
+
+    font-size: 13px;
+
+    border-collapse: collapse;
+
+}
+
+
+
+.property-popup td {
+
+    padding: 6px 8px;
+
+    border-bottom: 1px solid #e0e0e0;
+
+    color: #2c3e50;
+
+}
+
+
+
+.property-popup td:first-child {
+
+    font-weight: 600;
+
+    width: 40%;
+
+    color: #34495e;
+
+}
+
+
+
+
+
+/* Search container */
+
+
+
+#searchContainer {
+
+    position: absolute;
+
+    top: 10px;
+
+    left: 10px;
+
+    background: white;
+
+    padding: 10px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+
+    z-index: 3;
+
+    width: 250px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+}
+
+
+
+#searchContainer input {
+
+    width: calc(100% - 40px);
+
+    padding: 8px 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    outline: none;
+
+}
+
+
+
+#resetSearch {
+
+    background: #e74c3c;
+
+    border: none;
+
+    color: white;
+
+    padding: 8px 10px;
+
+    margin-left: 5px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+
+#resetSearch:hover {
+
+    background: #c0392b;
+
+}
+
+
+
+#searchResults {
+
+    margin-top: 6px;
+
+    list-style: none;
+
+    padding: 0;
+
+    max-height: 150px;
+
+    overflow-y: auto;
+
+    border: 1px solid #ddd;
+
+    border-radius: 6px;
+
+}
+
+
+
+#searchResults li {
+
+    padding: 6px 8px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+
+#searchResults li:hover {
+
+    background: #f0f0f0;
+
+}
+
+.highlight {
+
+    background: yellow;
+
+    font-weight: bold;
+
+}
+
+#PropertySearch {
+
+    position: absolute;
+
+    top: 80px;
+
+    left: 10px;
+
+    background: none;
+
+    border: none;
+
+    padding: 5px;
+
+    z-index: 5;
+
+}
+
+#HeatmapTool {
+
+    position: absolute;
+
+    top: 160px;
+
+    left: 10px;
+
+    background: none;
+
+    border: none;
+
+    padding: 5px;
+
+    z-index: 5;
+
+}
+
+#close_heatmap_btn {
+    position: absolute;
+    top: -3px;
+    left: -2px;
+    display: none;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+    padding: 0px 5px;
+    transition: 0.2s;
+    background-color: white;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+}
+
+/* Slider error message */
+#error-msg {
+display: none;
+color: red;
+}
+
+.Min_value{
+  display: flex;
+  justify-content: flex-start;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.Max_value{
+  display: flex;
+  justify-content: flex-end;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.slider_labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+#Min_val_slider,
+#Max_val_slider {
+
+  align-items: center;       /* vertically align slider and current value */
+
+  margin-bottom: 5px;
+}
+
+.slider_withMinMaxVal {
+  display: flex;
+  flex-direction: column;    /* keep labels above the slider */
+  flex: 1;                   /* make slider take available horizontal space */
+}
+
+.Current_value {
+  min-width: 50px;           /* optional, gives some room */
+  text-align: center;        /* center number */
+  font-weight: bold;
+}
+#Min_val_slider h3,
+#Max_val_slider h3 {
+    margin: 0 0 2px 0;   /* remove top margin, keep small bottom margin */
+    font-size: 18px;     /* optional: make heading smaller */
+}
+#slider{
+    position: absolute;
+    right: 20px;               /* move to right side */
+    top: 50%;                  /* center vertically */
+    transform: translateY(-50%); /* truly center vertically */
+    background: white;         /* white background */
+    padding: 10px 10px;        /* inner spacing */
+    border-radius: 12px;       /* rounded corners */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25); /* subtle shadow */
+    display: none;             /* stack sliders vertically */
+    flex-direction: column;    /* vertical layout */
+    gap: 5px;                 /* space between min & max sliders */
+    z-index: 999;              /* on top of map */
+    min-width: 280px;          /* optional: fixed width */
+    width: 200px;  
+}
+#Price_type{text-align: center;
+margin: 0 5px;
+color: mediumvioletred;}

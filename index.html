@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Property Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Mapbox CSS -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.1.2/mapbox-gl.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Legend plugin CSS & JS from watergis mapbox-gl-legend -->
+    <link href="https://watergis.github.io/mapbox-gl-legend/mapbox-gl-legend.css" rel="stylesheet" />
+  <script src="https://watergis.github.io/mapbox-gl-legend/mapbox-gl-legend.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/geostats@1.0.0/dist/geostats.min.js"></script>
+</head>
+
+<body>
+
+    <div id="map"></div>
+
+
+
+    <!-- Basemap Control -->
+    <div id="layerControl">
+        <button id="layerBtn">🗺️</button>
+        <div id="layerMenu" class="hidden">
+            <select id="basemaps">
+        <option value="streets-v12" selected>🛣 Streets</option>
+        <option value="outdoors-v12">⛰ Outdoors</option>
+        <option value="light-v11">💡 Light</option>
+        <option value="dark-v11">🌙 Dark</option>
+        <option value="satellite-v9">🛰 Satellite</option>
+        <option value="satellite-streets-v12">🌍 Satellite Streets</option>
+      </select>
+        </div>
+    </div>
+
+    <!-- Data Layer Control -->
+    <div id="dataLayerControl">
+        <button id="dataLayerBtn">📊</button>
+        <div id="dataLayerMenu" class="hidden">
+            <div>
+                <input type="checkbox" id="toggleProperties" checked>
+                <label for="toggleProperties">🏠 Localities</label>
+            </div>
+        </div>
+    </div>
+    <!-- Property Search tool -->
+    <div id="PropertySearch">
+        <button id="PropertySearchButton"><img src="data/searchProperty.png" alt="icon" width="20" height="20"></button>
+        <div id="searchContainer" class="hidden">
+            <div style="display:flex;align-items:center;">
+                <input type="text" id="searchInput" placeholder="Search Properties..." />
+                <button id="resetSearch">⟳</button>
+            </div>
+            <ul id="searchResults"></ul>
+        </div>
+    </div>
+    <!-- Heatmap tool -->
+    <div id="HeatmapTool">
+        <button id="HeatmapButton"><img src="data/heatmap.png" alt="icon" width="20" height="20"></button>
+        <button id="close_heatmap_btn">&times;</button>
+        <div id="heatmap" class="hidden">
+            <select id="heatmap_tool_options">
+              <h3>Heatmap Type</h3>
+              <option value="" disabled selected hidden>Select</option>
+              <option value="Price Per SqFt">Price Per SqFt</option>
+              <option value="Price Per SqYrd">Price Per SqYrd</option>
+            </select>
+        </div>
+    </div>
+    <div id="slider">
+        <h3 id="Price_type"></h3>
+        <div id="Min_val_slider">
+            <h3>Minimum value</h3> 
+            <div class="slider_withMinMaxVal"><div class="slider_labels">
+                <span id="heatmap_MinValSlider_Min" class="Min_value"></span>
+                <span id="heatmap_MinValSlider_Max" class="Max_value"></span>
+            </div>
+            <input type="range" id="heatmap_MinValslider" step="1"></div>
+            
+            <span id="heatmap_MinValSlider_Current" class="Current_value"></span>
+        </div>
+        <div id="Max_val_slider">
+            <h3>Maximum value</h3>
+            <div class="slider_withMinMaxVal"><div class="slider_labels">
+                <span id="heatmap_MaxValSlider_Min" class="Min_value"></span>
+                <span id="heatmap_MaxValSlider_Max" class="Max_value"></span>
+            </div>
+            
+            <input type="range" id="heatmap_MaxValslider" step="1"></div>
+            
+            <span id="heatmap_MaxValSlider_Current"class="Current_value"></span>
+        </div>
+        <label id="error-msg">Keep Minimum Price less than Maximumm Price</label>
+        <button id="Slider_submit">Get Map</button>
+        
+</div>
+   
+    
+    <!-- Mapbox JS -->
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.1.2/mapbox-gl.js "></script>
+    <!-- Custom JS -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
